@@ -1,4 +1,3 @@
-import cv2
 import os
 from typing import Dict, List
 from core.ai.vision import QwenVLClient
@@ -47,6 +46,8 @@ def _extract_key_frames(video_path: str, max_frames: int = 5) -> List[str]:
     os.makedirs(temp_dir, exist_ok=True)
 
     try:
+        import cv2
+
         cap = cv2.VideoCapture(video_path)
         total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
 
