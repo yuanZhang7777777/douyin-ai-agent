@@ -1,0 +1,91 @@
+schema_version: "1.0"
+name: douyin_video
+version: 0.1.0
+description: 抖音视频提取与分析技能 - 提取本地缓存视频、分析视频内容、生成文案
+description_en: Douyin video extraction, analysis, and content generation skill
+author: douyinAutomation
+
+capabilities:
+  - extract_local_video
+  - download_video
+  - analyze_video
+  - extract_and_analyze
+  - full_pipeline
+
+triggers:
+  - "提取视频"
+  - "下载视频"
+  - "分析视频"
+  - "视频内容"
+  - "生成文案"
+  - "视频流水线"
+  - "extract video"
+  - "analyze video"
+  - "generate copy"
+
+tags:
+  - douyin
+  - video
+  - content-creation
+  - automation
+  - ai-vision
+
+input_schema:
+  action:
+    type: string
+    enum: [extract_local_video, download_video, analyze_video, extract_and_analyze, full_pipeline]
+    description: "Action to perform"
+  video_id:
+    type: string
+    description: "Video ID (optional)"
+  share_url:
+    type: string
+    description: "Douyin share URL for download"
+  video_path:
+    type: string
+    description: "Local video file path for analysis"
+  source:
+    type: string
+    enum: [local, url]
+    default: local
+  context:
+    type: string
+    description: "Extra context for title generation"
+  keywords:
+    type: string
+    description: "Comma-separated keywords for description"
+  style:
+    type: string
+    enum: ["吸引人", "专业", "简洁", "温情"]
+    default: "吸引人"
+
+output_schema:
+  success:
+    type: boolean
+  video_path:
+    type: string
+  duration:
+    type: number
+  analysis:
+    type: object
+  title:
+    type: string
+  title_alternatives:
+    type: array
+  description:
+    type: string
+  hashtags:
+    type: array
+  tips:
+    type: array
+  error:
+    type: string
+
+config:
+  douyin_package: "com.ss.android.ugc.aweme"
+  cache_dir: "/sdcard/Android/data/com.ss.android.ugc.aweme/cache/"
+
+requirements:
+  - uiautomator2
+  - opencv-python
+  - requests

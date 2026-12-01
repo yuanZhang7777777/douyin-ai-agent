@@ -1,0 +1,53 @@
+schema_version: "1.0"
+name: douyin_browse
+version: 0.1.0
+description: 抖音浏览技能 - 模拟真人浏览行为、自动滚动、随机停留
+description_en: Douyin browsing skill - simulate human scrolling, random pauses
+author: douyinAutomation
+
+capabilities:
+  - browse
+  - scroll_up
+  - scroll_down
+  - random_wait
+
+triggers:
+  - "浏览抖音"
+  - "刷视频"
+  - "滚动页面"
+  - "browse douyin"
+  - "scroll"
+
+tags:
+  - douyin
+  - browsing
+  - automation
+  - human-simulation
+
+input_schema:
+  action:
+    type: string
+    enum: [browse, scroll_up, scroll_down, random_wait]
+    description: "Action to perform"
+  duration:
+    type: integer
+    description: "Browse duration in seconds"
+    default: 30
+
+output_schema:
+  success:
+    type: boolean
+  duration:
+    type: number
+  scroll_count:
+    type: integer
+  error:
+    type: string
+
+config:
+  humanize_delay_min: 1.0
+  humanize_delay_max: 5.0
+  click_variance: 10
+
+requirements:
+  - uiautomator2

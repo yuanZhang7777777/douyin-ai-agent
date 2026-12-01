@@ -1,0 +1,92 @@
+schema_version: "1.0"
+name: douyin_publish
+version: 0.1.0
+description: 抖音智能发布技能 - 分析视频内容、AI生成标题文案、ADB自动化发布到抖音
+description_en: Douyin smart publish skill - analyze video, AI-generate title/description, auto-publish via ADB
+author: douyinAutomation
+
+capabilities:
+  - analyze_and_publish
+  - generate_and_publish
+  - publish_only
+  - full_pipeline
+
+triggers:
+  - "发布视频"
+  - "上传视频"
+  - "自动发布"
+  - "发抖音"
+  - "发布到抖音"
+  - "智能发布"
+  - "publish video"
+  - "auto publish"
+  - "upload to douyin"
+
+tags:
+  - douyin
+  - publish
+  - automation
+  - ai-vision
+  - content-creation
+  - adb
+
+input_schema:
+  action:
+    type: string
+    enum: [analyze_and_publish, generate_and_publish, publish_only, full_pipeline]
+    default: full_pipeline
+    description: "Action to perform"
+  video_path:
+    type: string
+    required: true
+    description: "Local video file path"
+  context:
+    type: string
+    description: "Extra context for AI content generation"
+  keywords:
+    type: string
+    description: "Comma-separated keywords for content generation"
+  style:
+    type: string
+    enum: ["吸引人", "专业", "简洁", "温情"]
+    default: "吸引人"
+    description: "Content style"
+  title:
+    type: string
+    description: "Manual title override (for publish_only action)"
+  description:
+    type: string
+    description: "Manual description override (for publish_only action)"
+
+output_schema:
+  success:
+    type: boolean
+  video_path:
+    type: string
+  title:
+    type: string
+  title_alternatives:
+    type: array
+  description:
+    type: string
+  hashtags:
+    type: array
+  video_id:
+    type: string
+  post_time:
+    type: string
+  error:
+    type: string
+
+config:
+  douyin_package: "com.ss.android.ugc.aweme"
+  ai_models:
+    vision: "glm-4v-flash"
+    text: "glm-4-flash"
+
+requirements:
+  - uiautomator2
+  - opencv-python
+  - requests
+  - pyyaml
+  - pillow

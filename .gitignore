@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & local runtime configs
+.env
+.env.*
+!.env.example
+config/settings.yaml
+
+# Runtime state & captures
+cache/
+state/
+logs/
+*.png
+*.jpg
+*.mp4
+!docs/assets/*

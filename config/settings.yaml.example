@@ -1,0 +1,38 @@
+# ADB 连接配置
+adb:
+  devices:
+    phone:
+      device_id: "你的手机设备ID（adb devices 查看）"
+      label: "真机"
+    emulator:
+      device_id: "127.0.0.1:5555"
+      label: "雷电模拟器"
+  default: "emulator"
+
+# uiautomator2 配置
+uiautomator2:
+  init: true
+  timeout: 30
+
+# 智谱 GLM AI 服务
+glm:
+  api_key: "你的智谱API Key（open.bigmodel.cn 申请）"
+  base_url: "https://open.bigmodel.cn/api/paas/v4"
+  vision_model: "glm-4v-flash"
+  text_model: "glm-4-flash"
+
+# 抖音配置
+douyin:
+  package_name: "com.ss.android.ugc.aweme"
+  cache_dir: "/sdcard/Android/data/com.ss.android.ugc.aweme/cache/"
+
+# 拟人化配置
+humanize:
+  min_delay: 1.0
+  max_delay: 5.0
+  click_variance: 10
+
+# Agent 适配配置
+agent:
+  adapter: "workbuddy"
+  mcp_server_port: 8080

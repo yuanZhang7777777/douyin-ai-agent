@@ -1,0 +1,62 @@
+schema_version: "1.0"
+name: douyin_messaging
+version: 0.1.0
+description: 抖音私信自动回复技能 - 检查未读消息、读取消息内容、发送回复
+description_en: Douyin private messaging skill - check unread, read content, auto-reply
+author: douyinAutomation
+
+capabilities:
+  - check_messages
+  - read_message
+  - send_reply
+  - auto_reply
+
+triggers:
+  - "检查私信"
+  - "查看未读消息"
+  - "回复消息"
+  - "私信回复"
+  - "check messages"
+  - "auto reply"
+
+tags:
+  - douyin
+  - messaging
+  - automation
+  - ai-reply
+
+input_schema:
+  action:
+    type: string
+    enum: [check_messages, read_message, send_reply, auto_reply]
+    description: "Action to perform"
+  sender:
+    type: string
+    description: "Sender name to filter"
+  message:
+    type: string
+    description: "Message content to send"
+
+output_schema:
+  success:
+    type: boolean
+  has_unread:
+    type: boolean
+  unread_count:
+    type: integer
+  senders:
+    type: array
+  replies_sent:
+    type: array
+  error:
+    type: string
+
+config:
+  douyin_package: "com.ss.android.ugc.aweme"
+  cache_dir: "/sdcard/Android/data/com.ss.android.ugc.aweme/cache/"
+  humanize_delay_min: 1.0
+  humanize_delay_max: 5.0
+
+requirements:
+  - uiautomator2
+  - requests
