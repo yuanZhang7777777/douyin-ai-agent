@@ -1,5 +1,4 @@
 import os
-import cv2
 from typing import Dict, List
 from core.ai.vision import QwenVLClient
 
@@ -66,6 +65,8 @@ def generate_title(video_path: str = None, context: str = None) -> Dict:
 
 def _analyze_video_for_title(video_path: str) -> Dict:
     try:
+        import cv2
+
         cap = cv2.VideoCapture(video_path)
         if not cap.isOpened():
             return {}
