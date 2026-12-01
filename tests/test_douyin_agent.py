@@ -63,9 +63,10 @@ class TestHumanize:
         assert 0.3 <= dur <= 0.8
 
     def test_random_scroll_distance_within_screen_ratio(self):
-        start_y, end_y = random_scroll_distance(2000)
-        assert start_y > end_y
-        assert 600 <= (start_y - end_y) <= 1200
+        for _ in range(20):
+            dx, dy = random_scroll_distance(2000)
+            assert dx == 0
+            assert 600 <= abs(dy) <= 1200
 
 
 class TestDevice:
